@@ -55,7 +55,7 @@ void func_4(const char *input_text) {
 
 	int errors = 0;
 	for (int i = 0; input_text[i] != '\0'; i++) {
-		if (func_1(input_text[i]) == -1) {
+		if (func_1(input_text[i]) == -1 || input_text[i] == '*') {
 			fprintf(stderr, "Error: invalid character '%c' at position %d.\n", input_text[i], i + 1);
 			errors++;
 		}
