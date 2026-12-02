@@ -51,7 +51,7 @@ void func_3(const char *str) {
 	}
 }
 
-void func_4(const char *input_text) {
+int func_4(const char *input_text) {
 	const char *status_msg = "Execution started";
 
 	int errors = 0;
@@ -64,14 +64,13 @@ void func_4(const char *input_text) {
 
 	if (errors > 0) {
 		fprintf(stderr, "Barcode was not built: %d error(s) found.\n", errors);
-		return;
+		return 1;
 	}
 
 	char *full_text = func_2(input_text);
-
 	if (!full_text) {
-		fprintf(stderr, "Error: memory allocation failed.\n");
-		return;
+		fprintf(stderr, "Error: memory allocation failed!\n");
+		return 1;
 	}
 
 	int len = strlen(full_text);
@@ -96,9 +95,9 @@ void func_4(const char *input_text) {
 
 	char *rendered_line = (char *)malloc(total_width * 4 + 1);
 	if (!rendered_line) {
-		fprintf(stderr, "Error: memory allocation failed.\n");
+		fprintf(stderr, "Error: memory allocation failed!\n");
 		free(full_text);
-		return;
+		return 1;
 	};
 
 	rendered_line[0] = '\0';
@@ -137,6 +136,8 @@ void func_4(const char *input_text) {
 	func_3(full_text);
 
 	free(full_text);
+
+	return 0;
 }
 
 int main() {
@@ -144,7 +145,7 @@ int main() {
 
 	printf("Enter string to encode: ");
 	if (!fgets(text, sizeof(text), stdin)) {
-		fprintf(stderr, "Error: no input.\n");
+		fprintf(stderr, "Error: no input!\n");
 		return 1;
 	}
 
@@ -162,7 +163,5 @@ int main() {
 		return 1;
 	}
 
-	func_4(text);
-
-	return 0;
-} 
+	return func_4(text);
+}
