@@ -46,7 +46,7 @@ char* func_2(const char *text) {
 
 void func_3(const char *str) {
 	if (str) {
-		printf("[AUDIT] Line length: %lu, first char: %c\n", strlen(str), str[0]);
+		printf("[AUDIT] Line length: %zu, first char: %c\n", strlen(str), str[0]);
 	}
 }
 
