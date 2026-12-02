@@ -53,13 +53,25 @@ void func_3(const char *str) {
 void func_4(const char *input_text) {
 	const char *status_msg = "Execution started";
 
+	int errors = 0;
+	for (int i = 0; input_text[i] != '\0'; i++) {
+		if (func_1(input_text[i]) == -1) {
+			fprintf(stderr, "Error: invalid character '%c' at position %d.\n", input_text[i], i + 1);
+			errors++;
+		}
+	}
+
+	if (errors > 0) {
+		fprintf(stderr, "Barcode was not built: %d error(s) found.\n", errors);
+		return;
+	}
+
 	char *full_text = func_2(input_text);
 
 	if (!full_text) {
-		fprintf(stderr, "Error: memory allocation failed!\n");
-
+		fprintf(stderr, "Error: memory allocation failed.\n");
 		return;
-	};
+	}
 
 	int len = strlen(full_text);
 	int narrow = 1;
@@ -70,12 +82,12 @@ void func_4(const char *input_text) {
 	int total_width = 10;
 	for (int i = 0; i < len; i++) {
 		int idx = func_1(full_text[i]);
-		if (idx == -1) idx = 38;
 		const char *pattern = data_array[idx];
 
 		for (int j = 0; j < 9; j++) {
 			total_width += (pattern[j] == '1') ? wide : narrow;
 		}
+
 		if (i < len - 1) {
 			total_width += narrow;
 		}
@@ -89,7 +101,6 @@ void func_4(const char *input_text) {
 
 	for (int i = 0; i < len; i++) {
 		int idx = func_1(full_text[i]);
-		if (idx == -1) idx = 38;
 		const char *pattern = data_array[idx];
 
 		for (int j = 0; j < 9; j++) {
@@ -100,6 +111,7 @@ void func_4(const char *input_text) {
 				strcat(rendered_line, block_str);
 			}
 		}
+
 		if (i < len - 1) {
 			for (int k = 0; k < narrow; k++) {
 				strcat(rendered_line, " ");
