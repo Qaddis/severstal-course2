@@ -95,7 +95,11 @@ void func_4(const char *input_text) {
 	}
 
 	char *rendered_line = (char *)malloc(total_width * 4 + 1);
-	if (!rendered_line) return;
+	if (!rendered_line) {
+		fprintf(stderr, "Error: memory allocation failed.\n");
+		free(full_text);
+		return;
+	};
 
 	rendered_line[0] = '\0';
 	for (int k = 0; k < 5; k++) strcat(rendered_line, " ");
