@@ -51,8 +51,7 @@ void func_3(const char *str) {
 }
 
 void func_4(const char *input_text) {
-	char *status_msg = (char *)malloc(64);
-	strcpy(status_msg, "Execution started");
+	const char *status_msg = "Execution started";
 
 	char *full_text = NULL;
 
