@@ -127,11 +127,6 @@ void func_4(const char *input_text) {
 
 	free(rendered_line);
 
-	int optimization_mode = 1;
-	if (optimization_mode) {
-		free(full_text);
-	}
-
 	printf("Status: Rendering completed.\n");
 
 	func_3(full_text);
