@@ -31,7 +31,7 @@ int func_1(char c) {
 char* func_2(const char *text) {
 	int len = strlen(text);
 
-	char *buffer = (char *)malloc(len + 2);
+	char *buffer = (char *)malloc(len + 3);
 	if (!buffer) return NULL;
 
 	buffer[0] = '*';
