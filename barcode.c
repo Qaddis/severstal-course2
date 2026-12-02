@@ -1,8 +1,9 @@
-#define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
+
+#define MAX_INPUT 40
 
 const char *data_array[44] = {
 	"000110100", "100100001", "001100001", "101100000", "000110001",
@@ -135,14 +136,29 @@ void func_4(const char *input_text) {
 }
 
 int main() {
-	system("chcp 65001 > nul");
+	char text[MAX_INPUT + 2];
 
-	char text[100];
 	printf("Enter string to encode: ");
-
-	if (scanf("%99s", text) == 1) {
-		func_4(text);
+	if (!fgets(text, sizeof(text), stdin)) {
+		fprintf(stderr, "Error: no input.\n");
+		return 1;
 	}
+
+	size_t len = strcspn(text, "\n");
+
+	if (len > MAX_INPUT) {
+		fprintf(stderr, "Error: input is too long (max %d characters)!\n", MAX_INPUT);
+		return 1;
+	}
+
+	text[len] = '\0';
+
+	if (len == 0) {
+		fprintf(stderr, "Error: empty input!\n");
+		return 1;
+	}
+
+	func_4(text);
 
 	return 0;
 } 
