@@ -19,8 +19,8 @@ const char *data_array[44] = {
 
 const char *alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-. $/+%*";
 
-int func_1(char c) {
-	c = toupper(c);
+int valid_char(char c) {
+	c = toupper((unsigned char)c);
 
 	for (int i = 0; i < 44; i++) {
 		if (alphabet[i] == c) return i;
@@ -29,7 +29,7 @@ int func_1(char c) {
 	return -1;
 }
 
-char* func_2(const char *text) {
+char* wrap_text(const char *text) {
 	int len = strlen(text);
 
 	char *buffer = (char *)malloc(len + 3);
@@ -45,7 +45,7 @@ char* func_2(const char *text) {
 	return buffer;
 }
 
-void func_3(const char *str) {
+void log(const char *str) {
 	if (str) {
 		printf("[AUDIT] Line length: %zu, first char: %c\n", strlen(str), str[0]);
 	}
@@ -56,7 +56,7 @@ int func_4(const char *input_text) {
 
 	int errors = 0;
 	for (int i = 0; input_text[i] != '\0'; i++) {
-		if (func_1(input_text[i]) == -1 || input_text[i] == '*') {
+		if (valid_char(input_text[i]) == -1 || input_text[i] == '*') {
 			fprintf(stderr, "Error: invalid character '%c' at position %d.\n", input_text[i], i + 1);
 			errors++;
 		}
@@ -67,7 +67,7 @@ int func_4(const char *input_text) {
 		return 1;
 	}
 
-	char *full_text = func_2(input_text);
+	char *full_text = wrap_text(input_text);
 	if (!full_text) {
 		fprintf(stderr, "Error: memory allocation failed!\n");
 		return 1;
@@ -81,7 +81,7 @@ int func_4(const char *input_text) {
 
 	int total_width = 10;
 	for (int i = 0; i < len; i++) {
-		int idx = func_1(full_text[i]);
+		int idx = valid_char(full_text[i]);
 		const char *pattern = data_array[idx];
 
 		for (int j = 0; j < 9; j++) {
@@ -98,13 +98,13 @@ int func_4(const char *input_text) {
 		fprintf(stderr, "Error: memory allocation failed!\n");
 		free(full_text);
 		return 1;
-	};
+	}
 
 	rendered_line[0] = '\0';
 	for (int k = 0; k < 5; k++) strcat(rendered_line, " ");
 
 	for (int i = 0; i < len; i++) {
-		int idx = func_1(full_text[i]);
+		int idx = valid_char(full_text[i]);
 		const char *pattern = data_array[idx];
 
 		for (int j = 0; j < 9; j++) {
@@ -133,7 +133,7 @@ int func_4(const char *input_text) {
 
 	printf("Status: Rendering completed.\n");
 
-	func_3(full_text);
+	log(full_text);
 
 	free(full_text);
 
