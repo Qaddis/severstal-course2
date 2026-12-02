@@ -53,9 +53,13 @@ void func_3(const char *str) {
 void func_4(const char *input_text) {
 	const char *status_msg = "Execution started";
 
-	char *full_text = NULL;
+	char *full_text = func_2(input_text);
 
-	if (!full_text) return;
+	if (!full_text) {
+		fprintf(stderr, "Error: memory allocation failed!\n");
+
+		return;
+	};
 
 	int len = strlen(full_text);
 	int narrow = 1;
