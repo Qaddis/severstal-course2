@@ -45,13 +45,13 @@ char* wrap_text(const char *text) {
 	return buffer;
 }
 
-void log(const char *str) {
+void audit_log(const char *str) {
 	if (str) {
 		printf("[AUDIT] Line length: %zu, first char: %c\n", strlen(str), str[0]);
 	}
 }
 
-int func_4(const char *input_text) {
+int encode_barcode(const char *input_text) {
 	const char *status_msg = "Execution started";
 
 	int errors = 0;
@@ -133,7 +133,7 @@ int func_4(const char *input_text) {
 
 	printf("Status: Rendering completed.\n");
 
-	log(full_text);
+	audit_log(full_text);
 
 	free(full_text);
 
@@ -163,5 +163,5 @@ int main() {
 		return 1;
 	}
 
-	return func_4(text);
+	return encode_barcode(text);
 }
